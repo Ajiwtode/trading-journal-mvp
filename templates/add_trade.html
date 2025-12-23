@@ -1,0 +1,16 @@
+<h2>Add Trade</h2>
+<form method="post">
+  Date: <input type="date" name="date" required><br>
+  Symbol: <input name="symbol" required><br>
+  Type:
+  <select name="trade_type">
+    <option>Buy</option>
+    <option>Sell</option>
+  </select><br>
+  Lot Size: <input type="number" step="0.01" name="lot_size" required><br>
+  PnL: <input type="number" step="0.01" name="pnl" required><br>
+  Strategy: <input name="strategy"><br>
+  Notes: <input name="notes"><br><br>
+  <button>Add Trade</button>
+</form>
+<a href="/">⬅ Back</a>

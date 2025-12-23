@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <head>
+    <title>Trading Journal Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📊 Trading Journal Dashboard</h1>
+
+    <a href="/add" class="btn">➕ Add Trade</a>
+
+    <!-- CARDS -->
+    <div class="cards">
+        <div class="card">
+            <p>Total Trades</p>
+            <h2>{{ total_trades }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Total P&L</p>
+            <h2 class="{% if total_pnl >= 0 %}green{% else %}red{% endif %}">
+                {{ total_pnl }}
+            </h2>
+        </div>
+
+        <div class="card">
+            <p>Win Rate</p>
+            <h2 class="yellow">{{ win_rate }}%</h2>
+        </div>
+
+        <div class="card">
+            <p>Best Day</p>
+            <h2 class="green">{{ best_day[0] }}</h2>
+            <p>{{ best_day[1] }}</p>
+        </div>
+
+        <div class="card">
+            <p>Worst Day</p>
+            <h2 class="red">{{ worst_day[0] }}</h2>
+            <p>{{ worst_day[1] }}</p>
+        </div>
+    </div>
+
+    <!-- STRATEGY PNL -->
+    <h2>📈 Strategy Performance</h2>
+    <div class="cards">
+        {% for s, p in strategy_pnl.items() %}
+        <div class="card">
+            <p>{{ s }}</p>
+            <h2 class="{% if p >= 0 %}green{% else %}red{% endif %}">
+                {{ p }}
+            </h2>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- TABLE -->
+    <h2>📝 Trade History</h2>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Symbol</th>
+            <th>Type</th>
+            <th>Lot</th>
+            <th>PnL</th>
+            <th>Strategy</th>
+        </tr>
+
+        {% for t in trades %}
+        <tr>
+            <td>{{ t.date }}</td>
+            <td>{{ t.symbol }}</td>
+            <td>{{ t.trade_type }}</td>
+            <td>{{ t.lot_size }}</td>
+            <td class="{% if t.pnl >= 0 %}pnl-profit{% else %}pnl-loss{% endif %}">
+                {{ t.pnl }}
+            </td>
+            <td>{{ t.strategy }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>
